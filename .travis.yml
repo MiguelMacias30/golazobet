@@ -1,0 +1,28 @@
+language: node_js
+
+os: linux
+dist: jammy
+
+node_js:
+  - "20"
+
+services:
+  - docker
+
+install:
+  - npm install
+
+before_script:
+  - node --version
+  - npm --version
+  - docker --version
+
+script:
+  - npm test
+  - docker build -t golazobet:ci .
+
+after_success:
+  - echo "GolazoBet CI completed successfully"
+
+after_failure:
+  - echo "GolazoBet CI execution failed"
